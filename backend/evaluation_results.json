@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "cases": 5,
+    "total_expected_issues": 4,
+    "total_ai_findings": 5,
+    "matched": 4,
+    "missed": 0,
+    "false_positives": 1,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.889
+  },
+  "cases": [
+    {
+      "name": "sql_injection",
+      "ai_findings": 1,
+      "matched": 1,
+      "missed": 0,
+      "false_positives": 0
+    },
+    {
+      "name": "hardcoded_secret",
+      "ai_findings": 1,
+      "matched": 1,
+      "missed": 0,
+      "false_positives": 0
+    },
+    {
+      "name": "unsafe_deserialization",
+      "ai_findings": 1,
+      "matched": 1,
+      "missed": 0,
+      "false_positives": 0
+    },
+    {
+      "name": "resource_leak",
+      "ai_findings": 1,
+      "matched": 1,
+      "missed": 0,
+      "false_positives": 0
+    },
+    {
+      "name": "clean_code",
+      "ai_findings": 1,
+      "matched": 0,
+      "missed": 0,
+      "false_positives": 1
+    }
+  ]
+}

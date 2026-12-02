@@ -1,0 +1,67 @@
+version: '3.8'
+
+# Development overrides — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+
+  backend:
+    # Override the production command with --reload for hot-reloading
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ./backend:/app
+    environment:
+      DEBUG: "true"
+      ENVIRONMENT: development
+
+  worker:
+    volumes:
+      - ./backend:/app
+    environment:
+      DEBUG: "true"
+
+  beat:
+    volumes:
+      - ./backend:/app
+
+  # In dev, replace the nginx frontend with the Vite dev server
+  frontend:
+    build:
+      target: development
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_URL: http://localhost:8000
+
+  # Optional dev tools
+  pgadmin:
+    image: dpage/pgadmin4:8-latest
+    container_name: codesentinel-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@codesentinel.dev
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - cs-net
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: codesentinel-redis-ui
+    environment:
+      REDIS_HOSTS: "local:redis:6379"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - cs-net

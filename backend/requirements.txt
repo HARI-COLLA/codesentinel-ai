@@ -1,0 +1,51 @@
+# Core web framework (verified working set)
+fastapi==0.115.0
+starlette==0.38.6
+uvicorn[standard]==0.55.0
+python-multipart==0.0.20
+
+# Auth & security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+pyjwt==2.8.0
+cryptography>=41.0.7
+email-validator>=2.1.0
+
+# Database
+sqlalchemy==2.0.35
+asyncpg==0.30.0
+alembic==1.13.2
+psycopg2-binary==2.9.9
+
+# Settings & validation
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.0.0
+python-dateutil==2.8.2
+
+# HTTP & queues
+httpx==0.28.1
+requests>=2.31.0
+celery==5.7.0
+redis==8.2.0
+tenacity>=8.2.3
+slowapi>=0.1.9
+
+# Static analysis
+semgrep==1.187.0
+bandit==1.9.4
+ruff==0.17.6
+
+# LLM (OpenAI-compatible clients; Groq uses httpx directly)
+openai>=1.3.0
+tiktoken>=0.5.1
+
+# Development dependencies
+black>=23.11.0
+isort>=5.12.0
+mypy>=1.7.0
+pre-commit>=3.5.0
+# Test isolation
+aiosqlite>=0.20.0
+pytest>=7.4.3
+pytest-asyncio>=0.21.1

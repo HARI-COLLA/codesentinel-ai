@@ -1,0 +1,26 @@
+# Railway deployment config — https://railway.app
+# Free tier: $5 credit/month, great for small teams.
+#
+# 1. Install Railway CLI:  npm i -g @railway/cli
+# 2. railway login
+# 3. railway init                (from repo root)
+# 4. railway up                  (deploy)
+#
+# Or connect your GitHub repo in the Railway dashboard and push to trigger.
+
+[build]
+  # Railway auto-detects the Dockerfile in /backend
+  dockerfilePath = "backend/Dockerfile"
+  buildContext   = "backend"
+
+[deploy]
+  # Set these in the Railway dashboard → Variables:
+  #   DATABASE_URL   (use Railway's Postgres add-on — it auto-injects this)
+  #   REDIS_URL      (use Railway's Redis add-on)
+  #   SECRET_KEY
+  #   LLM_PROVIDER   groq
+  #   LLM_API_KEY
+  startCommand = "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+  healthcheckPath = "/health"
+  restartPolicyType = "ON_FAILURE"
+  restartPolicyMaxRetries = 3
